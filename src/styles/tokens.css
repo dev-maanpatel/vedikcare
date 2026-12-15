@@ -1,0 +1,49 @@
+@font-face {
+  font-family: 'Montserrat';
+  src: url('/fonts/montserrat.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('/fonts/playfair.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Soft, warm palette taken from the sachet: cream, cocoa, gold and leaf green. */
+  --cream: #f7f0e4;
+  --paper: #fffaf1;
+  --sand: #efe4d2;
+  --cocoa: #3b1d10;
+  --cocoa-soft: #6a4b3b;
+  --gold: #c99a3b;
+  --gold-soft: #ecd9a8;
+  --leaf: #5b6e3a;
+  --leaf-soft: #e4e8d3;
+  /* Greens of the pack's leaf, from soft olive to deep forest. */
+  --olive: #6f7f45;
+  --olive-soft: #dfe3c8;
+  --forest: #263522;
+  --forest-deep: #1b2718;
+  --beige: #ece1cc;
+  --on-dark: #f4ecdc;
+  --on-dark-soft: rgba(244, 236, 220, 0.74);
+  --bar-space: 96px;
+  --line: rgba(59, 29, 16, 0.12);
+  --shadow-soft: 0 12px 34px -14px rgba(59, 29, 16, 0.28);
+  --shadow-lift: 0 24px 50px -20px rgba(59, 29, 16, 0.38);
+
+  --font-body: 'Montserrat', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Playfair Display', ui-serif, Georgia, 'Times New Roman', serif;
+
+  --radius: 18px;
+  --radius-small: 12px;
+  --gutter: clamp(16px, 3vw, 48px);
+  --ease: cubic-bezier(0.22, 0.8, 0.28, 1);
+  --header-height: 68px;
+}

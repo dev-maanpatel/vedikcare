@@ -1,0 +1,198 @@
+/* Testimonials: intro (or real quotes) beside a review form, full width on laptops. */
+.testimonials {
+  background:
+    radial-gradient(circle at 0% 100%, rgba(111, 127, 69, 0.14), transparent 40%),
+    var(--cream);
+}
+
+.testimonials__grid {
+  display: grid;
+  gap: clamp(28px, 4vw, 64px);
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .testimonials__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+.testimonials__intro h2 {
+  margin-bottom: 14px;
+  font-size: clamp(2rem, 1.3rem + 2.6vw, 3.4rem);
+}
+
+.testimonials__lead {
+  max-width: 60ch;
+  color: var(--cocoa-soft);
+  font-size: 1.04rem;
+}
+
+.testimonials__prompts {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.testimonials__prompts li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: var(--paper);
+  box-shadow: var(--shadow-soft);
+}
+
+.testimonials__prompts strong {
+  display: block;
+}
+
+.testimonials__prompts p {
+  margin: 0;
+  color: var(--cocoa-soft);
+  font-size: 0.92rem;
+}
+
+.testimonials__list {
+  display: grid;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.quote-card {
+  display: grid;
+  gap: 10px;
+  padding: 22px;
+  border-radius: 20px;
+  background: var(--paper);
+  box-shadow: var(--shadow-soft);
+}
+
+.quote-card blockquote {
+  margin: 0;
+  font-size: 1.02rem;
+}
+
+.quote-card__who {
+  color: var(--cocoa-soft);
+  font-size: 0.88rem;
+}
+
+.quote-card__who span {
+  margin-left: 10px;
+  color: var(--olive);
+  font-weight: 700;
+}
+
+.stars {
+  display: inline-flex;
+  gap: 2px;
+  color: rgba(201, 162, 74, 0.35);
+}
+
+.stars .is-on {
+  color: var(--gold);
+}
+
+.stars .is-on svg {
+  fill: currentColor;
+}
+
+/* The form card, in the forest theme */
+.review-form {
+  display: grid;
+  gap: 16px;
+  padding: clamp(22px, 3.5vw, 40px);
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(111, 127, 69, 0.45), transparent 50%),
+    linear-gradient(160deg, var(--forest), var(--forest-deep));
+  color: var(--on-dark);
+  box-shadow: 0 28px 60px rgba(27, 39, 24, 0.28);
+}
+
+.review-form h3 {
+  color: var(--on-dark);
+  font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem);
+}
+
+.review-form__rating {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.review-form__rating legend,
+.review-form .field label {
+  margin-bottom: 8px;
+  color: var(--gold-soft);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.review-form__rating div {
+  display: flex;
+  gap: 4px;
+}
+
+.review-form__rating button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(236, 217, 168, 0.45);
+  cursor: pointer;
+  transition: color 0.2s, transform 0.2s;
+}
+
+.review-form__rating button:hover {
+  transform: translateY(-2px);
+}
+
+.review-form__rating button.is-on {
+  color: var(--gold);
+}
+
+.review-form__rating button.is-on svg {
+  fill: currentColor;
+}
+
+.review-form__row {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 560px) {
+  .review-form__row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.review-form .field input,
+.review-form .field textarea {
+  border-color: transparent;
+}
+
+.review-form .field__error {
+  color: #ffb4a8;
+}
+
+.review-form .button {
+  justify-self: start;
+  background: linear-gradient(135deg, #e0c07a, var(--gold));
+  color: var(--forest-deep);
+}
+
+.review-form__note {
+  color: var(--on-dark-soft);
+  font-size: 0.8rem;
+}
