@@ -1,12 +1,13 @@
 import { nutritionHighlights } from '../../data/content'
 import Link from '../../router/Link'
 import { paths } from '../../router/paths'
+import CountUp from '../ui/CountUp'
 import Reveal from '../ui/Reveal'
 
 // A full-width band with the four numbers that matter, linking to the full table.
 export default function NutritionBand() {
   return (
-    <section className="band" aria-labelledby="band-title">
+    <section className="band leaf-decor leaf-decor--light" aria-labelledby="band-title">
       <div className="container band__inner">
         <Reveal className="band__copy">
           <p className="eyebrow">Per 36 g sachet</p>
@@ -20,7 +21,7 @@ export default function NutritionBand() {
         <ul className="band__stats">
           {nutritionHighlights.map((item, index) => (
             <Reveal as="li" key={item.label} delay={index * 90}>
-              <strong>{item.value}</strong>
+              <CountUp value={item.value} />
               <span>{item.label}</span>
             </Reveal>
           ))}

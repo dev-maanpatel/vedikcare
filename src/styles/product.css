@@ -239,7 +239,7 @@
   background: var(--paper);
   color: var(--cocoa);
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 600;
   opacity: 0.75;
   transition: opacity 0.2s, border-color 0.2s, transform 0.2s;
 }
@@ -363,9 +363,11 @@
 }
 
 .flavour img {
-  width: 44px;
-  height: 44px;
-  object-fit: contain;
+  width: 100%;
+  max-width: 120px;
+  height: 64px;
+  border-radius: 8px;
+  object-fit: cover;
 }
 
 .flavour__name {
@@ -397,11 +399,12 @@
 }
 
 .flavour:disabled {
-  opacity: 0.6;
+  opacity: 0.85;
+  cursor: not-allowed;
 }
 
 .flavour:disabled img {
-  filter: grayscale(0.6);
+  filter: saturate(0.75);
 }
 
 .chips {

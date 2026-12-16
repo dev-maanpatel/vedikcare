@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import PageHero from '../components/ui/PageHero'
 import Icon from '../components/ui/Icon'
-import { brand, trackOrderHref } from '../data/brand'
+import { WhatsAppIcon } from '../components/layout/WhatsAppButton'
+import { brand, trackOrderHref, whatsappHref } from '../data/brand'
 import Link from '../router/Link'
 import { paths } from '../router/paths'
 
@@ -29,10 +30,18 @@ export default function ContactPage() {
 
   return (
     <>
-      <PageHero eyebrow="Contact us" title="We’re here to help." text="Questions about your order, the product or delivery — write to us and we will reply by email." crumb="Contact" image="/assets/product/sachet-front.webp" imageAlt="VedikCare Protein Powder chocolate sachet" />
+      <PageHero eyebrow="Contact us" title="We’re here *to help.*" text="Questions about your order, the product or delivery — chat with us on WhatsApp or write to us by email." crumb="Contact" image="/assets/product/sachet-front.webp" imageAlt="VedikCare Protein Powder chocolate sachet" seal="WhatsApp · Email · We reply · " />
       <section className="section section--tight">
         <div className="container contact">
           <div className="contact__cards">
+            <article className="contact-card contact-card--whatsapp">
+              <WhatsAppIcon size={24} />
+              <h2>WhatsApp</h2>
+              <p>The quickest way to reach us — about an order, the product or delivery.</p>
+              <a href={whatsappHref(`Hi ${brand.name}, I have a question.`)} target="_blank" rel="noopener noreferrer">
+                Chat with us →
+              </a>
+            </article>
             <article className="contact-card">
               <Icon name="mail" />
               <h2>Email</h2>
@@ -42,8 +51,8 @@ export default function ContactPage() {
             <article className="contact-card">
               <Icon name="truck" />
               <h2>Track an order</h2>
-              <p>Use the link in your confirmation email, or write to us with your order number.</p>
-              <a href={trackOrderHref}>Email about my order →</a>
+              <p>Message us on WhatsApp with your name and mobile number and we will share your order status.</p>
+              <a href={trackOrderHref} target="_blank" rel="noopener noreferrer">Ask about my order on WhatsApp →</a>
             </article>
             <article className="contact-card">
               <Icon name="pin" />

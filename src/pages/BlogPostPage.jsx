@@ -3,10 +3,14 @@ import BlogList from '../components/blog/BlogList'
 import Link from '../router/Link'
 import { paths } from '../router/paths'
 import { findBlog, readingTime } from '../data/blogs'
+import { product } from '../data/product'
+import { usePurchase } from '../hooks/usePurchase'
+import { formatPrice } from '../utils/format'
 import NotFoundPage from './NotFoundPage'
 
 export default function BlogPostPage({ slug }) {
   const post = findBlog(slug)
+  const { addToCart } = usePurchase()
 
   useEffect(() => {
     if (post) document.title = `${post.title} | VedikCare`
@@ -36,15 +40,19 @@ export default function BlogPostPage({ slug }) {
         <div className="container article__body">
           <aside className="article__side">
             <div className="article__media">
-              <img className="article__image" src={post.image} alt={post.imageAlt} width="416" height="415" />
+              <img className="article__image" src={post.image} alt={post.imageAlt} width="960" height="600" />
             </div>
             <div className="article__cta">
               <p>
                 <strong>VedikCare Protein Powder — Chocolate</strong>
                 Box of 28 sachets · 24 g protein per sachet
+                <span className="article__price">{formatPrice(product.price)}</span>
               </p>
-              <Link className="button button--primary" to={paths.product}>
-                Shop now
+              <button type="button" className="button button--gold button--block" onClick={(event) => addToCart(1, event)}>
+                Add to cart
+              </button>
+              <Link className="article__more" to={paths.product}>
+                View product details →
               </Link>
             </div>
           </aside>

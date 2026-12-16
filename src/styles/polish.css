@@ -1,0 +1,512 @@
+/* Visual polish layer: peach studio tones, arch frames, gold accents, leaf line-art,
+   count-ups, the comparison table, mobile swipe rows and the WhatsApp button.
+   Loaded last so it can refine the base styles without rewriting them. */
+
+:root {
+  --peach: #f4dcc6;
+  --peach-soft: #faefe4;
+  --gold-deep: #9a6f1f; /* gold dark enough to read on cream (WCAG AA for large text) */
+  --arch: 999px 999px 22px 22px;
+}
+
+/* Paper grain over the whole page: a faint texture that keeps the cream from feeling flat. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+
+/* Scroll progress line */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 70;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold-deep), var(--gold), #e8c77a);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+
+/* Headings: one accent phrase in gold italic. */
+h2 em {
+  color: var(--gold-deep);
+  font-style: italic;
+  font-weight: 700;
+}
+
+.band h2 em,
+.page-hero h2 em,
+.footer h2 em,
+.faq-help h2 em {
+  color: var(--gold);
+}
+
+/* A short gold rule under centred section headings. */
+.section-heading--center h2::after {
+  content: '';
+  display: block;
+  width: 56px;
+  height: 3px;
+  margin: 18px auto 0;
+  border-radius: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+/* Warm peach section, the same light as the product photos. */
+.section--peach {
+  background:
+    radial-gradient(ellipse 60% 50% at 85% 0%, rgba(255, 246, 236, 0.9), transparent 70%),
+    linear-gradient(180deg, var(--peach) 0%, var(--peach-soft) 100%);
+}
+
+/* Leaf line-art in a corner, drawn like the leaves on the box. */
+.leaf-decor {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.leaf-decor::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  right: -30px;
+  z-index: -1;
+  width: clamp(160px, 22vw, 300px);
+  aspect-ratio: 1;
+  opacity: 0.35;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%23c99a3b' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M190 10C120 30 70 80 40 190'/%3E%3Cpath d='M160 30c-30-8-55 2-62 28 26 6 50-4 62-28z'/%3E%3Cpath d='M98 58l62-28'/%3E%3Cpath d='M128 70c-2-30 16-48 44-50-2 30-18 46-44 50z'/%3E%3Cpath d='M128 70l44-50'/%3E%3Cpath d='M100 100c-32-6-56 8-60 34 28 4 50-8 60-34z'/%3E%3Cpath d='M40 134l60-34'/%3E%3Cpath d='M84 128c4-30 26-46 54-44-6 28-26 42-54 44z'/%3E%3Cpath d='M84 128l54-44'/%3E%3Cpath d='M66 160c-26-14-52-6-62 18 26 12 50 4 62-18z'/%3E%3Cpath d='M4 178l62-18'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  pointer-events: none;
+}
+
+.leaf-decor--left::before {
+  right: auto;
+  left: -30px;
+  transform: scaleX(-1);
+}
+
+.leaf-decor--light::before {
+  opacity: 0.22;
+}
+
+/* Buttons: a light sweep across the main buttons every few seconds. */
+.button--gold,
+.button--primary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.button--gold::after,
+.button--primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.38) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: shine 5.5s var(--ease) 2s infinite;
+  pointer-events: none;
+}
+
+.button--primary::after {
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 236, 200, 0.22) 50%, transparent 65%);
+}
+
+@keyframes shine {
+  0%,
+  72% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+.button--whatsapp {
+  background: #25d366;
+  color: #fff;
+  box-shadow: 0 12px 24px -14px rgba(18, 140, 70, 0.8);
+}
+
+.button--whatsapp:hover:not(:disabled) {
+  background: #1ebe5a;
+}
+
+/* Hero: a giant faded word behind the product. */
+.hero__word {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 0;
+  translate: -50% -50%;
+  color: transparent;
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 19vw, 19rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  -webkit-text-stroke: 1px rgba(236, 217, 168, 0.18);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Phones: keep the word up behind the product, away from the paragraph. */
+.hero__word {
+  top: clamp(140px, 30vw, 240px);
+}
+
+@media (min-width: 960px) {
+  .hero__word {
+    top: 50%;
+    left: 30%;
+  }
+}
+
+/* Advantage: the opened sachet framed in an arch, like the arches in the studio photos. */
+.advantage__visual {
+  border-radius: var(--arch);
+  background:
+    radial-gradient(circle at 50% 38%, #fff7ee, transparent 60%),
+    linear-gradient(180deg, var(--peach), #f2d2b6);
+}
+
+.advantage__visual::before {
+  content: '';
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(154, 111, 31, 0.28);
+  border-radius: var(--arch);
+  pointer-events: none;
+}
+
+/* Ingredients: each herb in a small arch. */
+.ingredient img {
+  width: 96px;
+  height: 112px;
+  padding: 10px 8px 0;
+  border-radius: 48px 48px 16px 16px;
+  background: linear-gradient(180deg, var(--peach-soft), var(--peach));
+  object-fit: contain;
+  object-position: center bottom;
+  transition: transform 0.5s var(--ease);
+}
+
+.ingredient:hover img {
+  transform: translateY(-4px) scale(1.05);
+}
+
+.ingredient__badge {
+  height: 112px;
+  border-radius: 48px 48px 16px 16px;
+}
+
+/* Count-up numbers keep their width while counting; their inner spans must not
+   pick up the small label styles (.hero__points span, .band__stats span). */
+.count-up {
+  font-variant-numeric: tabular-nums;
+}
+
+.hero__points .count-up span,
+.band__stats .count-up span {
+  color: inherit;
+  font-size: inherit;
+}
+
+/* Product cards: photos zoom gently instead of tilting; the price sits in a pill. */
+.product-card__media {
+  overflow: hidden;
+}
+
+/* Studio photos fill the whole frame, so all three cards are framed identically. */
+.product-card__media img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: none;
+}
+
+.product-card:hover .product-card__media img {
+  transform: scale(1.05);
+}
+
+.product-card__notify {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 8px;
+}
+
+.product-card--soon .product-card__notify .button {
+  margin-top: 0;
+}
+
+.product-card__email {
+  color: var(--cocoa-soft);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* Comparison table */
+.compare {
+  max-width: 980px;
+  margin-inline: auto;
+  overflow-x: auto;
+  border-radius: 28px;
+  background: var(--paper);
+  box-shadow: var(--shadow-lift);
+}
+
+.compare__table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+
+.compare__table th,
+.compare__table td {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.compare__table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.compare__table tbody th {
+  width: 30%;
+  color: var(--cocoa);
+  font-weight: 700;
+}
+
+.compare__table thead th {
+  padding-block: 22px;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+}
+
+.compare__cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.compare__table thead img {
+  width: 40px;
+  rotate: -6deg;
+  filter: drop-shadow(0 8px 10px rgba(59, 29, 16, 0.3));
+}
+
+td.compare__ours,
+th.compare__ours {
+  background: linear-gradient(180deg, rgba(38, 53, 34, 0.96), rgba(27, 39, 24, 0.98));
+  color: var(--on-dark);
+  font-weight: 600;
+}
+
+thead th.compare__ours {
+  color: var(--gold-soft);
+}
+
+.compare__theirs {
+  color: var(--cocoa-soft);
+}
+
+thead .compare__theirs {
+  color: var(--cocoa-soft);
+}
+
+.compare__mark {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+
+.compare__mark--yes {
+  background: var(--gold);
+  color: var(--forest-deep);
+}
+
+@media (max-width: 639px) {
+  .compare__table {
+    min-width: 0;
+    font-size: 0.8rem;
+  }
+
+  .compare__table th,
+  .compare__table td {
+    padding: 12px 10px;
+  }
+
+  .compare__table thead th {
+    font-size: 0.92rem;
+  }
+
+  .compare__table thead img,
+  .compare__mark {
+    display: none;
+  }
+}
+
+.compare__cta {
+  margin-top: 32px;
+  text-align: center;
+}
+
+/* FAQ help card: WhatsApp link */
+.faq-help__whatsapp {
+  display: inline-block;
+  margin-block: 4px 2px;
+  color: #6ee39a;
+  font-weight: 700;
+}
+
+/* Testimonials: when there are reviews, they scroll sideways as cards. */
+.testimonials__list {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(260px, 85%);
+  overflow-x: auto;
+  padding-bottom: 10px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+}
+
+.testimonials__list > li {
+  scroll-snap-align: start;
+}
+
+/* Phones: long card lists become a swipeable row instead of a tall column. */
+@media (max-width: 639px) {
+  .ingredients,
+  .blog-grid,
+  .cards--four,
+  .product-grid {
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 78%;
+    gap: 14px;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 6px var(--gutter) 18px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+    justify-content: start;
+  }
+
+  .product-card__notify .button {
+    padding-inline: 16px;
+    font-size: 0.86rem;
+    white-space: nowrap;
+  }
+
+  .ingredients {
+    grid-auto-columns: 46%;
+  }
+
+  .ingredients::-webkit-scrollbar,
+  .blog-grid::-webkit-scrollbar,
+  .cards--four::-webkit-scrollbar,
+  .product-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ingredients > li,
+  .blog-grid > li,
+  .cards--four > li,
+  .product-grid > li {
+    scroll-snap-align: start;
+  }
+}
+
+/* Floating WhatsApp chat button */
+.whatsapp-fab {
+  position: fixed;
+  right: clamp(14px, 2.5vw, 28px);
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  z-index: 125;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px;
+  border-radius: 999px;
+  background: #25d366;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 12px 26px -8px rgba(18, 140, 70, 0.6);
+  opacity: 0;
+  transform: translateY(24px) scale(0.85);
+  pointer-events: none;
+  transition: transform 0.45s var(--ease), opacity 0.35s, box-shadow 0.3s var(--ease);
+}
+
+.whatsapp-fab.is-shown {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.whatsapp-fab.is-shown::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55);
+  animation: wa-pulse 2.4s ease-out 0.6s 3;
+  pointer-events: none;
+}
+
+@keyframes wa-pulse {
+  to {
+    box-shadow: 0 0 0 16px rgba(37, 211, 102, 0);
+  }
+}
+
+.whatsapp-fab--raised {
+  bottom: calc(var(--bar-space) + 8px + env(safe-area-inset-bottom));
+}
+
+.whatsapp-fab.is-shown:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 32px -10px rgba(18, 140, 70, 0.7);
+}
+
+.whatsapp-fab__label {
+  display: none;
+  padding-right: 6px;
+}
+
+@media (min-width: 900px) {
+  .whatsapp-fab:hover .whatsapp-fab__label,
+  .whatsapp-fab:focus-visible .whatsapp-fab__label {
+    display: inline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button--gold::after,
+  .button--primary::after,
+  .whatsapp-fab::before {
+    animation: none;
+  }
+}

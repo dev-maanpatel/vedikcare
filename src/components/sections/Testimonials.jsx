@@ -1,9 +1,10 @@
 import { useState } from 'react'
-import { brand } from '../../data/brand'
+import { whatsappHref } from '../../data/brand'
 import { product } from '../../data/product'
 import { testimonials } from '../../data/testimonials'
 import Icon from '../ui/Icon'
 import Reveal from '../ui/Reveal'
+import { accent } from '../ui/SectionHeading'
 
 const prompts = [
   { icon: 'cup', title: 'The taste', text: 'How the chocolate shake tastes with water or milk.' },
@@ -51,7 +52,7 @@ function ReviewForm() {
     ]
       .filter((line) => line !== false && line !== '')
       .join('\n')
-    window.location.href = `mailto:${brand.email}?subject=${encodeURIComponent(`My review: ${product.name} (${product.flavour})`)}&body=${encodeURIComponent(body)}`
+    window.open(whatsappHref(`My review: ${product.name} (${product.flavour})\n${body}`), '_blank', 'noopener')
     setSent(true)
   }
 
@@ -101,7 +102,7 @@ function ReviewForm() {
         Send my review
       </button>
       <p className="review-form__note">
-        {sent ? 'Your email app has opened — send the message and we will read it.' : 'This opens your email app. We publish reviews only from verified buyers, with their permission.'}
+        {sent ? 'WhatsApp has opened — press send and we will read it.' : 'This opens WhatsApp with your review ready to send. We publish reviews only from verified buyers, with their permission.'}
       </p>
     </form>
   )
@@ -116,7 +117,7 @@ export default function Testimonials({ id = 'reviews' }) {
       <div className="container testimonials__grid">
         <Reveal className="testimonials__intro">
           <p className="eyebrow">Testimonials</p>
-          <h2 id={`${id}-title`}>{hasReviews ? 'What customers say.' : 'Tried VedikCare? Tell us.'}</h2>
+          <h2 id={`${id}-title`}>{accent(hasReviews ? 'What customers *say.*' : 'Tried VedikCare? *Tell us.*')}</h2>
           {hasReviews ? (
             <ul className="testimonials__list">
               {testimonials.map((item) => (

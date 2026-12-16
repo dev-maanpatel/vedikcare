@@ -7,7 +7,7 @@ export default function BlogCard({ post, delay = 0 }) {
   return (
     <Reveal as="li" className="blog-card" delay={delay}>
       <Link to={blogPath(post.slug)} className="blog-card__media" tabIndex={-1} aria-hidden="true">
-        <img src={post.image} alt="" width="416" height="415" loading="lazy" />
+        <img src={post.image} alt="" width="960" height="600" loading="lazy" />
       </Link>
       <div className="blog-card__body">
         <p className="blog-card__meta">

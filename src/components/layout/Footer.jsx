@@ -1,15 +1,16 @@
 import { useState } from 'react'
-import { brand, footerGroups } from '../../data/brand'
+import { brand, footerGroups, whatsappHref } from '../../data/brand'
 import { product } from '../../data/product'
 import Link from '../../router/Link'
 import { paths } from '../../router/paths'
 import { formatPrice } from '../../utils/format'
 import Icon from '../ui/Icon'
+import { WhatsAppIcon } from './WhatsAppButton'
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 const phonePattern = /^(\+?91[\s-]?)?[6-9]\d{9}$/
 
-// No mailing list backend yet: the sign-up writes a request email to the store instead.
+// No mailing list backend yet: the sign-up sends a ready-written WhatsApp message to the store instead.
 function UpdatesTicket() {
   const [value, setValue] = useState('')
   const [state, setState] = useState({ error: '', sent: false })
@@ -22,7 +23,7 @@ function UpdatesTicket() {
       return
     }
     const body = `Please add me to VedikCare recipes, tips and launch updates.\n\nContact: ${contact}`
-    window.location.href = `mailto:${brand.email}?subject=${encodeURIComponent('Updates sign-up')}&body=${encodeURIComponent(body)}`
+    window.open(whatsappHref(body), '_blank', 'noopener')
     setState({ error: '', sent: true })
   }
 
@@ -54,11 +55,11 @@ function UpdatesTicket() {
           </button>
         </div>
         <p className={`ticket__note ${state.error ? 'is-error' : ''}`} id="ticket-note" role={state.error ? 'alert' : undefined}>
-          {state.error || (state.sent ? 'Your email app has opened — send the message to finish signing up.' : 'This opens your email app with the request addressed to us.')}
+          {state.error || (state.sent ? 'WhatsApp has opened — press send to finish signing up.' : 'This opens WhatsApp with your sign-up message ready to send.')}
         </p>
       </form>
       <div className="ticket__stub" aria-hidden="true">
-        <img src={brand.logoMark} alt="" width="64" height="64" loading="lazy" />
+        <img src={brand.logoMark} alt="" width="326" height="220" loading="lazy" />
         <strong>24g</strong>
         <span>Protein / sachet</span>
       </div>
@@ -90,7 +91,7 @@ export default function Footer() {
               Box of 28 sachets · {formatPrice(product.price)} · free delivery on prepaid orders
             </p>
             <Link className="button button--gold" to={paths.product}>
-              Shop Sachets →
+              Shop the box →
             </Link>
           </div>
         </div>
@@ -99,8 +100,10 @@ export default function Footer() {
 
       <div className="container footer__grid">
         <div className="footer__brand">
-          <img className="footer__mark" src={brand.logoMark} alt="" width="64" height="64" loading="lazy" />
-          <img className="footer__wordmark" src={brand.logoLight} alt={brand.name} width="190" height="37" loading="lazy" />
+          <div className="footer__logo">
+            <img className="footer__mark" src={brand.logoMark} alt="" width="326" height="220" loading="lazy" />
+            <img className="footer__wordmark" src={brand.logo} alt={brand.name} width="559" height="110" loading="lazy" />
+          </div>
           <p>{brand.tagline}.</p>
         </div>
 
@@ -121,6 +124,12 @@ export default function Footer() {
           <h3>Contact</h3>
           <ul className="footer__contact">
             <li>
+              <WhatsAppIcon size={18} />
+              <a href={whatsappHref(`Hi ${brand.name}, I have a question.`)} target="_blank" rel="noopener noreferrer">
+                Chat on WhatsApp
+              </a>
+            </li>
+            <li>
               <Icon name="mail" size={18} />
               <a href={`mailto:${brand.email}`}>{brand.email}</a>
             </li>
@@ -138,7 +147,7 @@ export default function Footer() {
 
       <div className="container footer__badges">
         <span>
-          <Icon name="lock" size={14} /> Secure payments by Razorpay
+          <Icon name="lock" size={14} /> Pay after we confirm your order
         </span>
         <span>UPI · Cards · Netbanking</span>
         <span>

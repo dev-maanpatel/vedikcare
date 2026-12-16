@@ -10,7 +10,9 @@ export default function About() {
         </Reveal>
         <Reveal className="about__text" delay={100}>
           <p className="eyebrow">About VedikCare</p>
-          <h2 id="about-title">Natural wellness &amp; diet support.</h2>
+          <h2 id="about-title">
+            Natural wellness <em>&amp; diet support.</em>
+          </h2>
           <p>
             VedikCare brings plant and dairy proteins together with traditional Indian botanicals — moringa, pumpkin seed, fenugreek and vijaysar — and a probiotic, in a single-serve sachet sweetened naturally with monk fruit.
           </p>

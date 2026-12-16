@@ -11,9 +11,9 @@ import PincodeCheck from './PincodeCheck'
 
 const services = [
   { icon: 'truck', title: 'Free delivery', text: 'On every prepaid order, within Gujarat.' },
-  { icon: 'lock', title: 'Secure payment', text: 'UPI, cards and netbanking via Razorpay.' },
+  { icon: 'lock', title: 'Pay after confirming', text: 'UPI link on WhatsApp, or cash on delivery.' },
   { icon: 'bag', title: 'Cash on delivery', text: `Available for ₹${product.codFee} extra per order.` },
-  { icon: 'mail', title: 'Invoice by email', text: 'With every confirmed order.' },
+  { icon: 'mail', title: 'Invoice included', text: 'With every confirmed order.' },
 ]
 
 export default function BuyBox() {
@@ -40,7 +40,7 @@ export default function BuyBox() {
       </nav>
 
       <h1 className="buybox__title">
-        {product.name} <span>| {product.flavour} Flavour</span>
+        {product.name} <span>{product.flavour} Flavour</span>
       </h1>
       <p className="buybox__pack">
         <strong>24 g protein</strong> per sachet · {product.pack} ({product.netWeight})
@@ -62,7 +62,7 @@ export default function BuyBox() {
               disabled={!flavour.available}
               aria-pressed={flavour.available}
             >
-              <img src={flavour.image} alt="" width="44" height="44" loading="lazy" />
+              <img src={flavour.image} alt="" width="120" height="64" loading="lazy" />
               <span className="flavour__name">{flavour.name}</span>
               <span className="flavour__state">{flavour.available ? <Icon name="check" size={14} /> : 'Coming soon'}</span>
             </button>
@@ -74,7 +74,7 @@ export default function BuyBox() {
         <legend>Pack</legend>
         <label className="pack is-selected">
           <input type="radio" name="pack" checked readOnly />
-          <span className="pack__off">({discountPercent}% OFF)</span>
+          <span className="pack__off">{discountPercent}% OFF</span>
           <span className="pack__name">Box of 28 sachets</span>
           <span className="pack__price">
             MRP <s>{formatPrice(product.mrp)}</s> <strong>{formatPrice(product.price)}</strong>

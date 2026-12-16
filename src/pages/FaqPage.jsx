@@ -4,7 +4,7 @@ import PageHero from '../components/ui/PageHero'
 export default function FaqPage() {
   return (
     <>
-      <PageHero eyebrow="FAQs" title="Questions, answered." text="Everything about the sachets, delivery, payment and your order." crumb="FAQs" image="/assets/product/sachet-front.webp" imageAlt="VedikCare Protein Powder chocolate sachet" />
+      <PageHero eyebrow="FAQs" title="Questions, *answered.*" text="Everything about the sachets, delivery, payment and your order." crumb="FAQs" image="/assets/hero/glass-milk.webp" imageAlt="A glass of milk to mix the sachet with" seal="Ask us anything · " />
       <Faq headingLevel="none" />
     </>
   )

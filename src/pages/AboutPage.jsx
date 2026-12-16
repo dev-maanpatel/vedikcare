@@ -1,29 +1,29 @@
 import About from '../components/sections/About'
-import { CardGrid } from '../components/sections/Benefits'
+import Compare from '../components/sections/Compare'
+import Ingredients from '../components/sections/Ingredients'
+import Manifesto from '../components/sections/Manifesto'
 import ProductDetails from '../components/sections/ProductDetails'
+import TrustStrip from '../components/sections/TrustStrip'
 import PageHero from '../components/ui/PageHero'
-import SectionHeading from '../components/ui/SectionHeading'
 import { brand } from '../data/brand'
-import { trustItems } from '../data/content'
 
 export default function AboutPage() {
   return (
     <>
       <PageHero
         eyebrow="About us"
-        title="About VedikCare."
+        title="About *VedikCare.*"
         text={`${brand.tagline}. Protein made simple — one pre-measured sachet at a time.`}
         image="/assets/product/sachet-torn-body.webp"
         imageAlt="An opened VedikCare sachet"
+        seal="Made in India · Natural wellness · "
         crumb="About Us"
       />
       <About />
-      <section className="section section--olive" aria-labelledby="promise-title">
-        <div className="container">
-          <SectionHeading eyebrow="What we stand by" title="Simple, honest nutrition." id="promise-title" />
-          <CardGrid items={trustItems} className="cards--four" />
-        </div>
-      </section>
+      <Manifesto />
+      <Ingredients />
+      <Compare />
+      <TrustStrip />
       <ProductDetails />
     </>
   )

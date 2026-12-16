@@ -12,10 +12,11 @@ const DRINK = '#8a5a44'
 const GLASS_X = 0.9
 const GLASS_Y = -0.95
 
-function Stage({ progressRef, onReady }) {
+function Stage({ progressRef, onReady, framed }) {
   const root = useRef(null)
   const sachet = useRef(null)
   const glass = useRef(null)
+  const stage = useRef(null)
   const mouth = useRef(0.6)
   const center = useRef(new Vector2())
   const eased = useRef(progressRef.current)
@@ -23,7 +24,7 @@ function Stage({ progressRef, onReady }) {
   const viewport = useThree((state) => state.viewport)
   const size = useThree((state) => state.size)
   // On wide screens the canvas spans the whole section: the scene sits on the right, large.
-  const wide = size.width >= 900
+  const wide = !framed && size.width >= 900
   const scale = wide ? Math.min(viewport.height / 5.3, viewport.width / 9) : Math.min(1.25, viewport.width / 4.8, viewport.height / 4.7)
   const offsetX = wide ? viewport.width * 0.2 : 0
   const offsetY = viewport.height * (wide ? 0.04 : -0.04)
@@ -43,6 +44,10 @@ function Stage({ progressRef, onReady }) {
     stateRef.current = state
     const time = clock.elapsedTime
 
+    // Wide screens: while the sachet is alone it stands closer to the words (no empty middle),
+    // then the stage moves back right to make room for the glass.
+    if (wide) stage.current.position.x = viewport.width * lerp(0.12, 0.2, segment(progress, 0.3, 0.46))
+
     root.current.rotation.y = damp(root.current.rotation.y, pointer.x * 0.2, 4, delta)
     root.current.rotation.x = damp(root.current.rotation.x, -pointer.y * 0.08, 4, delta)
 
@@ -52,7 +57,9 @@ function Stage({ progressRef, onReady }) {
     const restY = lerp(0.05, 0.25, state.glass)
     sachet.current.position.set(lerp(restX, glassX - 0.93, state.tip), lerp(restY + bob, 0.8, state.tip), 0)
     sachet.current.rotation.set(0, state.spin * Math.PI * 2 + Math.sin(time * 0.7) * 0.2 * (1 - state.tip), lerp(0.2 * state.glass, -2.3, state.tip))
-    sachet.current.scale.setScalar(lerp(0.62, 0.85, state.appear) * lerp(1.08, 1, state.glass) * lerp(1, 0.82, state.tip) * (1 - narrowShrink * state.glass))
+    // Alone on stage at the start, the sachet is shown larger; it settles to its normal size before the ingredients circle it.
+    const hero = wide ? lerp(1.32, 1, segment(progress, 0.14, 0.24)) : 1
+    sachet.current.scale.setScalar(lerp(0.62, 0.85, state.appear) * hero * lerp(1.08, 1, state.glass) * lerp(1, 0.82, state.tip) * (1 - narrowShrink * state.glass))
     center.current.set(sachet.current.position.x, sachet.current.position.y)
     mouth.current = sachet.current.position.y - 0.83
 
@@ -64,7 +71,7 @@ function Stage({ progressRef, onReady }) {
   })
 
   return (
-    <group scale={scale} position={[offsetX, offsetY, 0]}>
+    <group ref={stage} scale={scale} position={[offsetX, offsetY, 0]}>
       <group ref={root}>
         <group ref={sachet}>
           <Sachet3D stateRef={stateRef} />
@@ -79,7 +86,7 @@ function Stage({ progressRef, onReady }) {
   )
 }
 
-export default function Scene({ progressRef, active, onReady }) {
+export default function Scene({ progressRef, active, onReady, framed = false }) {
   return (
     <Canvas
       resize={{ offsetSize: true }}
@@ -94,7 +101,7 @@ export default function Scene({ progressRef, active, onReady }) {
       <pointLight position={[-4, 1, 2]} color="#fff6e0" intensity={8} />
       <pointLight position={[4, -2, 1]} color="#c8d2a8" intensity={8} />
       <Suspense fallback={null}>
-        <Stage progressRef={progressRef} onReady={onReady} />
+        <Stage progressRef={progressRef} onReady={onReady} framed={framed} />
       </Suspense>
     </Canvas>
   )

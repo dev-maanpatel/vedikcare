@@ -17,7 +17,7 @@ export const product = {
 export const badges = ['No added sugar', 'No artificial sweeteners', 'No fillers', 'Vegetarian']
 
 export const flavours = [
-  { id: 'chocolate', name: 'Chocolate', available: true, image: asset('product/sachet-front.webp') },
+  { id: 'chocolate', name: 'Chocolate', available: true, image: asset('product/chocolate-box-and-sachet-720.webp') },
   { id: 'coffee', name: 'Coffee', available: false, image: asset('product/coffee-box-and-sachet-720.webp') },
   { id: 'vanilla', name: 'Vanilla', available: false, image: asset('product/vanilla-box-and-sachet-720.webp') },
 ]

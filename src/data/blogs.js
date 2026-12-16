@@ -5,8 +5,8 @@ export const blogs = [
     category: 'How to',
     title: 'How to make a VedikCare protein shake',
     excerpt: 'One sachet, 200 ml of water or milk and a good shake. Here is the whole routine, step by step.',
-    image: '/assets/howto/frames/how_45.webp',
-    imageAlt: 'A glass of chocolate protein shake',
+    image: '/assets/blog/how-to-shake.webp',
+    imageAlt: 'An opened VedikCare chocolate sachet next to three glasses: milk, the powder mixing in, and the finished shake',
     sections: [
       {
         heading: 'What you need',
@@ -41,8 +41,8 @@ export const blogs = [
     category: 'Ingredients',
     title: 'What’s inside a VedikCare sachet',
     excerpt: 'Three protein sources, four botanicals, monk fruit and a probiotic. A walk through the ingredient list.',
-    image: '/assets/ingredients/pea.webp',
-    imageAlt: 'Pea protein, one of the ingredients',
+    image: '/assets/blog/whats-inside.webp',
+    imageAlt: 'A VedikCare sachet surrounded by its ingredients: pea, mung bean, whey, moringa, pumpkin seed, fenugreek, vijaysar and monk fruit',
     sections: [
       {
         heading: 'Three protein sources',
@@ -80,8 +80,8 @@ export const blogs = [
     category: 'Lifestyle',
     title: 'Why we pack protein in single-serve sachets',
     excerpt: 'No scoop, no spills, no guesswork. What a sealed 36 g sachet changes about your daily protein.',
-    image: '/assets/product/sachet-front.webp',
-    imageAlt: 'VedikCare Protein Powder chocolate sachet',
+    image: '/assets/blog/box-and-sachet.webp',
+    imageAlt: 'A VedikCare box of 28 chocolate protein sachets with a single sachet beside it',
     sections: [
       {
         heading: 'Skip the scoop',

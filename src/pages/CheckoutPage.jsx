@@ -9,14 +9,14 @@ export default function CheckoutPage() {
 
   return (
     <>
-      <PageHero eyebrow="Checkout" title="Checkout" text="Delivery details and payment preference. We confirm every order by email." crumb="Checkout" />
+      <PageHero eyebrow="Checkout" title="Checkout" text="Delivery details and payment preference. We confirm every order on WhatsApp." crumb="Checkout" compact />
       <section className="section section--tight">
         <div className="container">
           {quantity === 0 ? (
             <div className="empty-state">
               <p>Your cart is empty, so there is nothing to check out yet.</p>
               <Link className="button button--primary" to={paths.product}>
-                Shop Sachets
+                Shop the box
               </Link>
             </div>
           ) : (

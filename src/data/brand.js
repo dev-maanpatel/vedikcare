@@ -8,6 +8,8 @@ export const brand = {
   logoMark: '/assets/brand/logo-mark.webp',
   email: 'contact@vedikcare.in',
   altEmail: 'info.vedikcare@gmail.com',
+  // WhatsApp number in international format, digits only (91 = India). TODO: replace with the real number.
+  whatsapp: '916351971918',
   city: 'Surat, Gujarat',
   company: 'Vedik Nutra (OPC) Pvt. Ltd.',
   address: 'FL-602, Swarnvilla-1, Opp. Swarsangini, Vesu, Surat, Chorasi, SMC, Gujarat 395007',
@@ -17,7 +19,10 @@ export const brand = {
   makerLicense: '10718015000161',
 }
 
-export const trackOrderHref = `mailto:${brand.email}?subject=${encodeURIComponent('Track my order')}`
+// A wa.me chat link to the brand's WhatsApp, with a ready-written first message.
+export const whatsappHref = (message) => `https://wa.me/${brand.whatsapp}?text=${encodeURIComponent(message)}`
+
+export const trackOrderHref = whatsappHref('Hi VedikCare, I would like an update on my order. My name and mobile number: ')
 
 export const navLinks = [
   { to: paths.shop, label: 'Shop' },
@@ -30,7 +35,7 @@ export const navLinks = [
 export const announcements = [
   'Free delivery on every prepaid order',
   '24 g protein · 0 g added sugar · single-serve sachets',
-  'Secure payment via Razorpay · UPI, cards, netbanking',
+  'Now delivering across Gujarat · order on WhatsApp',
 ]
 
 export const footerGroups = [

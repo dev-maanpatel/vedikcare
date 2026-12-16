@@ -1,3 +1,4 @@
+import { brand } from '../../data/brand'
 import { product } from '../../data/product'
 import { useCart } from '../../hooks/useCart'
 import { useEscape } from '../../hooks/useEscape'
@@ -30,10 +31,10 @@ export default function CartDrawer() {
 
         {quantity === 0 ? (
           <div className="drawer__empty">
-            <img src="/assets/brand/logo-mark.webp" alt="" width="96" height="65" />
+            <img src={brand.logoMark} alt="" width="96" height="65" />
             <p>Your cart is empty.</p>
             <Link className="button button--primary" to={paths.product} onClick={closeCart} tabIndex={tab}>
-              Shop Sachets
+              Shop the box
             </Link>
           </div>
         ) : (

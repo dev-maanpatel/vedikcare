@@ -11,7 +11,7 @@ export const trustItems = [
   { icon: 'leaf', title: '100% vegetarian', text: 'Contains milk. No fillers.' },
   { icon: 'shield', title: 'FSSAI licensed', text: 'Marketed and made by licensed food businesses.' },
   { icon: 'truck', title: 'Free delivery', text: 'On every prepaid order. Now delivering within Gujarat.' },
-  { icon: 'lock', title: 'Secure payment', text: 'UPI, cards and netbanking via Razorpay.' },
+  { icon: 'lock', title: 'Pay after confirming', text: 'UPI link on WhatsApp, or cash on delivery.' },
 ]
 
 export const marqueeItems = [
@@ -26,7 +26,7 @@ export const marqueeItems = [
 
 export const advantage = {
   eyebrow: 'The sachet advantage',
-  title: 'Skip the scoop.',
+  title: 'Skip the *scoop.*',
   text: 'Inside every box are 28 individually packed sachets. Tear one open, mix it with water or milk, and you are ready to enjoy it.',
   items: [
     { icon: 'scoop', title: 'No measuring hassle', text: 'Pre-measured 36 g serving in every sachet — no scoop, no spills, no guesswork.' },
@@ -47,15 +47,28 @@ export const story = [
 
 export const storyBenefits = ['24 g protein', '0 g added sugar', '1 billion CFU probiotic', '138 kcal']
 
+// The preparation video in the "One sachet · One shake" section on the home page.
+// TO ADD THE REAL VIDEO: put the file at public/assets/video/vedikcare-preparation.mp4
+// (and, optionally, a .webm version beside it). Until that file exists, the section plays
+// the 3D sachet animation in the same frame instead.
+// chapterStarts: where each step (Meet it, Inside, Tear, Pour, Shake) begins, as a share of
+// the video's length — adjust them to match the real footage (e.g. 0.35 = 35% through).
+export const prepVideo = {
+  mp4: '/assets/video/vedikcare-preparation.mp4',
+  webm: '/assets/video/vedikcare-preparation.webm',
+  poster: '/assets/blog/how-to-shake.webp',
+  chapterStarts: [0, 0.2, 0.4, 0.6, 0.8],
+}
+
 export const ingredients = [
-  { image: ingredientImage('pea'), name: 'Pea Protein Isolate', text: 'A high-quality plant protein source.' },
-  { image: ingredientImage('mung'), name: 'Mung Bean Protein', text: 'A natural & light protein for daily nutrition.' },
-  { image: ingredientImage('whey'), name: 'Whey Protein Concentrate', text: 'A complete protein with essential amino acids.' },
-  { image: ingredientImage('moringa'), name: 'Moringa Powder', text: 'A nutrient-rich superfood.' },
-  { image: ingredientImage('monk'), name: 'Monk Fruit', text: 'A plant-based, zero-calorie natural sweetener.' },
-  { image: ingredientImage('pumpkin'), name: 'Pumpkin Seed Powder', text: 'A natural source of protein and nutrients.' },
-  { image: ingredientImage('fenugreek'), name: 'Fenugreek', text: 'A valued traditional herb in Indian wellness routines.' },
-  { image: ingredientImage('vijaysar'), name: 'Vijaysar', text: 'A valued traditional herb in Indian wellness routines.' },
+  { image: ingredientImage('pea'), kind: 'Protein', name: 'Pea Protein Isolate', text: 'A high-quality plant protein source.' },
+  { image: ingredientImage('mung'), kind: 'Protein', name: 'Mung Bean Protein', text: 'A natural & light protein for daily nutrition.' },
+  { image: ingredientImage('whey'), kind: 'Protein', name: 'Whey Protein Concentrate', text: 'A complete protein with essential amino acids.' },
+  { image: ingredientImage('moringa'), kind: 'Superfood', name: 'Moringa Powder', text: 'A nutrient-rich superfood.' },
+  { image: ingredientImage('monk'), kind: 'Sweetener', name: 'Monk Fruit', text: 'A plant-based, zero-calorie natural sweetener.' },
+  { image: ingredientImage('pumpkin'), kind: 'Superfood', name: 'Pumpkin Seed Powder', text: 'A natural source of protein and nutrients.' },
+  { image: ingredientImage('fenugreek'), kind: 'Indian herb', name: 'Fenugreek', text: 'A valued traditional herb in Indian wellness routines.' },
+  { image: ingredientImage('vijaysar'), kind: 'Indian herb', name: 'Vijaysar', text: 'A valued traditional herb in Indian wellness routines.' },
 ]
 
 export const ingredientHighlights = [
@@ -120,9 +133,9 @@ export const moments = [
 ]
 
 export const ordering = [
-  { icon: 'lock', title: 'Secure checkout', text: 'Pay online with UPI, cards or netbanking through Razorpay and delivery is free. Or pay cash on delivery for ₹100 extra per order.' },
-  { icon: 'mail', title: 'Invoice by email', text: 'Every order comes with an invoice, emailed to you as soon as your payment goes through.' },
-  { icon: 'truck', title: 'Order updates', text: 'Every order gets a confirmation email with a link to follow its status and download the invoice.' },
+  { icon: 'lock', title: 'Order on WhatsApp', text: 'Send your order on WhatsApp from the checkout page. We confirm it, then send a UPI payment link and delivery is free. Or pay cash on delivery for ₹100 extra per order.' },
+  { icon: 'mail', title: 'Invoice with every order', text: 'Every order comes with an invoice, shared with you once your payment is received.' },
+  { icon: 'truck', title: 'Order updates', text: 'We keep you posted on WhatsApp, from confirming your order to delivery.' },
 ]
 
 export const faqs = [
@@ -134,8 +147,8 @@ export const faqs = [
   { question: 'Who can use it?', answer: 'It is made for men and women. Pregnant or lactating women, and anyone with a food allergy or a medical condition, should consult a healthcare professional before use.' },
   { question: 'What does delivery cost?', answer: 'Nothing when you pay online — delivery is free on every prepaid order. For cash on delivery there is a flat ₹100 charge per order.' },
   { question: 'Can I pay cash on delivery?', answer: 'Yes, where our courier collects cash. Choose “Cash on delivery” at checkout: a flat ₹100 charge is added to the order (not per box), and you pay the full amount to the courier when your order arrives.' },
-  { question: 'Will I get an invoice?', answer: 'Yes. Every order gets an invoice by email once it is confirmed (once the payment goes through, or straight away for cash on delivery).' },
-  { question: 'How do I track my order?', answer: 'Use the link in your confirmation email, or write to us with your order number and email or mobile number.' },
+  { question: 'Will I get an invoice?', answer: 'Yes. Every order gets an invoice once it is confirmed (once the payment is received, or straight away for cash on delivery). We share it on WhatsApp, or by email if you prefer.' },
+  { question: 'How do I track my order?', answer: 'Message us on WhatsApp with your name and mobile number and we will share your order status. The Track my order link at the top of every page opens that chat for you.' },
 ]
 
 export const newFlavours = {
@@ -144,5 +157,34 @@ export const newFlavours = {
   items: [
     { name: 'Coffee flavour', image: '/assets/product/coffee-box-and-sachet-720.webp', alt: 'VedikCare Protein Powder, coffee flavour: a box of 28 serves and a single-serve sachet', text: 'The same 24 g protein per sachet, with no added sugar, artificial sweeteners or fillers — now in coffee. Out of stock right now; back soon.' },
     { name: 'Vanilla flavour', image: '/assets/product/vanilla-box-and-sachet-720.webp', alt: 'VedikCare Protein Powder, vanilla flavour: a box of 28 serves and a single-serve sachet', text: 'The same 24 g protein per sachet, with no added sugar, artificial sweeteners or fillers — now in vanilla. Out of stock right now; back soon.' },
+  ],
+}
+
+// VedikCare next to a generic tub of protein powder. The tub column is worded as
+// "often" / "check the label" on purpose: it describes the category, not a brand.
+export const comparison = {
+  eyebrow: 'Sachet vs tub',
+  title: 'Why one sachet *beats the scoop.*',
+  text: 'Most protein comes in a big tub with a scoop. Here is what changes when every serve is sealed for you.',
+  columns: ['VedikCare sachet', 'A typical protein tub'],
+  rows: [
+    { label: 'Serving size', ours: 'Exactly 36 g, every time', theirs: 'Scoop and guess' },
+    { label: 'Added sugar', ours: '0 g', theirs: 'Often added — check the label' },
+    { label: 'Sweetener', ours: 'Monk fruit, no artificial sweeteners', theirs: 'Often sucralose or similar' },
+    { label: 'Fillers', ours: 'None', theirs: 'Varies' },
+    { label: 'Freshness', ours: 'Each serve sealed until you open it', theirs: 'Tub opened every day' },
+    { label: 'Carry to office, gym, travel', ours: 'Slips into any bag', theirs: 'Bulky tub or a loose box' },
+    { label: 'Herbs & probiotic', ours: 'Moringa, vijaysar, fenugreek + 1B CFU', theirs: 'Rarely included' },
+  ],
+}
+
+// Three principles for the About page, each backed by what is on the label.
+export const manifesto = {
+  eyebrow: 'What we stand by',
+  statement: 'Protein should be *simple, honest* and easy to live with.',
+  principles: [
+    { title: 'Sweet, without the sugar.', text: 'Monk fruit instead of added sugar or artificial sweeteners — 0 g added sugar in every sachet.' },
+    { title: 'Measured for you.', text: 'Exactly 36 g in each sealed sachet, so every shake has the same 24 g of protein. No scoop, no guesswork.' },
+    { title: 'Rooted in Indian wellness.', text: 'Moringa, pumpkin seed, fenugreek and vijaysar alongside pea, mung bean and whey proteins, plus a probiotic.' },
   ],
 }

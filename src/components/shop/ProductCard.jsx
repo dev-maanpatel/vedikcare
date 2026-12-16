@@ -1,9 +1,11 @@
 import { useRef, useState } from 'react'
-import { brand } from '../../data/brand'
+import { brand, whatsappHref } from '../../data/brand'
 import { discountPercent, product } from '../../data/product'
 import { usePurchase } from '../../hooks/usePurchase'
+import { useTilt } from '../../hooks/useTilt'
 import Link from '../../router/Link'
 import { paths } from '../../router/paths'
+import { WhatsAppIcon } from '../layout/WhatsAppButton'
 import Icon from '../ui/Icon'
 import PriceTag from '../ui/PriceTag'
 import Reveal from '../ui/Reveal'
@@ -11,6 +13,7 @@ import Reveal from '../ui/Reveal'
 // The chocolate box, the one product in stock.
 export function ProductCard({ delay = 0 }) {
   const { addToCart } = usePurchase()
+  const tilt = useTilt()
   const [added, setAdded] = useState(false)
   const timer = useRef(0)
 
@@ -22,10 +25,10 @@ export function ProductCard({ delay = 0 }) {
   }
 
   return (
-    <Reveal as="li" className="product-card" delay={delay}>
+    <Reveal as="li" className="product-card" delay={delay} {...tilt}>
       <Link to={paths.product} className="product-card__media" aria-label={`${product.name}, ${product.flavour} flavour`}>
         <span className="product-card__badge">{discountPercent}% OFF</span>
-        <img src="/assets/product/sachet-front.webp" alt="" width="620" height="908" loading="lazy" />
+        <img src="/assets/product/chocolate-box-and-sachet-720.webp" alt="" width="460" height="307" loading="lazy" />
       </Link>
       <div className="product-card__body">
         <p className="product-card__flavour">{product.flavour} flavour · In stock</p>
@@ -50,8 +53,9 @@ export function ProductCard({ delay = 0 }) {
 
 // A flavour that is announced but not on sale yet.
 export function ComingSoonCard({ item, delay = 0 }) {
+  const tilt = useTilt()
   return (
-    <Reveal as="li" className="product-card product-card--soon" delay={delay}>
+    <Reveal as="li" className="product-card product-card--soon" delay={delay} {...tilt}>
       <div className="product-card__media">
         <span className="product-card__badge product-card__badge--soon">Coming soon</span>
         <img src={item.image} alt={item.alt} width="460" height="307" loading="lazy" />
@@ -61,9 +65,19 @@ export function ComingSoonCard({ item, delay = 0 }) {
         <h3>{item.name}</h3>
         <p className="product-card__pack">Box of 28 sachets × 36 g</p>
         <p className="product-card__text">{item.text}</p>
-        <a className="button button--ghost" href={`mailto:${brand.email}?subject=${encodeURIComponent(`Notify me: ${item.name}`)}`}>
-          Notify me by email
-        </a>
+        <div className="product-card__notify">
+          <a
+            className="button button--whatsapp"
+            href={whatsappHref(`Hi ${brand.name}, please notify me when the ${item.name} protein powder is available.`)}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <WhatsAppIcon size={18} /> Notify me on WhatsApp
+          </a>
+          <a className="product-card__email" href={`mailto:${brand.email}?subject=${encodeURIComponent(`Notify me: ${item.name}`)}`}>
+            or by email
+          </a>
+        </div>
       </div>
     </Reveal>
   )

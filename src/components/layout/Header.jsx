@@ -49,14 +49,15 @@ export default function Header() {
         </nav>
 
         <Link className="header__logo" to={paths.home} aria-label={`${brand.name} home`}>
-          <img src={brand.logo} alt={brand.name} width="160" height="32" />
+          <img className="header__mark" src={brand.logoMark} alt="" width="326" height="220" />
+          <img className="header__wordmark" src={brand.logo} alt={brand.name} width="160" height="32" />
         </Link>
 
         <div className="header__actions">
           <button type="button" className="icon-button header__round" aria-label="Search" onClick={() => setSearchOpen(true)}>
             <Icon name="search" size={20} />
           </button>
-          <a className="icon-button header__round header__track" href={trackOrderHref} aria-label="Track my order by email" title="Track my order">
+          <a className="icon-button header__round header__track" href={trackOrderHref} aria-label="Track my order on WhatsApp" title="Track my order">
             <Icon name="truck" size={20} />
           </a>
           <button
@@ -80,7 +81,10 @@ export default function Header() {
         <button type="button" className="menu__backdrop" tabIndex={-1} aria-label="Close menu" onClick={closeMenu} />
         <nav className="menu__panel" aria-label="Mobile">
           <div className="menu__top">
-            <img src={brand.logo} alt={brand.name} width="150" height="30" />
+            <span className="menu__logo">
+              <img src={brand.logoMark} alt="" width="326" height="220" />
+              <img src={brand.logo} alt={brand.name} width="150" height="30" />
+            </span>
             <button type="button" className="icon-button" aria-label="Close menu" tabIndex={menuTab} onClick={closeMenu}>
               <Icon name="close" />
             </button>

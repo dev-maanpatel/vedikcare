@@ -554,7 +554,7 @@
   display: none;
   font-family: var(--font-display);
   font-size: 1.2rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .totals__save dd {

@@ -10,7 +10,7 @@ export default function NotFoundPage() {
           Go to home
         </Link>
         <Link className="button button--light" to={paths.product}>
-          Shop Sachets
+          Shop the box
         </Link>
       </div>
     </PageHero>

@@ -4,6 +4,8 @@ import CartToast from './components/cart/CartToast'
 import AnnouncementBar from './components/layout/AnnouncementBar'
 import Footer from './components/layout/Footer'
 import Header from './components/layout/Header'
+import ScrollProgress from './components/layout/ScrollProgress'
+import WhatsAppButton from './components/layout/WhatsAppButton'
 import StickyBuyBar from './components/product/StickyBuyBar'
 import { CartProvider } from './context/CartProvider'
 import AboutPage from './pages/AboutPage'
@@ -25,12 +27,12 @@ const SITE = 'VedikCare'
 
 const routes = {
   [paths.home]: { page: HomePage, title: 'VedikCare Protein Powder – Chocolate | One sachet. One perfect shake.' },
-  [paths.shop]: { page: ShopPage, title: `Shop | ${SITE}` },
+  [paths.shop]: { page: ShopPage, title: `Shop | ${SITE}`, description: 'Shop VedikCare Protein Powder: chocolate flavour in stock, coffee and vanilla coming soon. 24 g protein per sachet.' },
   [paths.product]: { page: ProductPage, title: `VedikCare Protein Powder | Chocolate Flavour | Box of 28 sachets` },
-  [paths.about]: { page: AboutPage, title: `About Us | ${SITE}` },
-  [paths.blogs]: { page: BlogsPage, title: `Blogs | ${SITE}` },
-  [paths.contact]: { page: ContactPage, title: `Contact Us | ${SITE}` },
-  [paths.faq]: { page: FaqPage, title: `FAQs | ${SITE}` },
+  [paths.about]: { page: AboutPage, title: `About Us | ${SITE}`, description: 'VedikCare: plant and dairy proteins with Indian botanicals and a probiotic, in single-serve sachets sweetened with monk fruit.' },
+  [paths.blogs]: { page: BlogsPage, title: `Blogs | ${SITE}`, description: 'Guides for your daily protein: how to make the shake, what is inside the sachet and why single-serve.' },
+  [paths.contact]: { page: ContactPage, title: `Contact Us | ${SITE}`, description: 'Contact VedikCare on WhatsApp or email about your order, delivery or the product.' },
+  [paths.faq]: { page: FaqPage, title: `FAQs | ${SITE}`, description: 'Answers about VedikCare sachets, ingredients, delivery, cash on delivery, invoices and order tracking.' },
   [paths.cart]: { page: CartPage, title: `Your Cart | ${SITE}`, hideBar: true },
   [paths.checkout]: { page: CheckoutPage, title: `Checkout | ${SITE}`, hideBar: true },
 }
@@ -53,11 +55,20 @@ function Shell() {
     if (route.title) document.title = route.title
   }, [route.title])
 
+  // Each page sets its own search description; pages without one keep the site default.
+  useEffect(() => {
+    const meta = document.querySelector('meta[name="description"]')
+    if (!meta) return
+    if (!meta.dataset.default) meta.dataset.default = meta.content
+    meta.content = route.description ?? meta.dataset.default
+  }, [route.description])
+
   return (
     <>
       <a className="skip-link" href="#main">
         Skip to content
       </a>
+      <ScrollProgress />
       <AnnouncementBar />
       <Header />
       <main id="main" tabIndex={-1}>
@@ -69,9 +80,10 @@ function Shell() {
       {!route.hideBar && (
         <>
           <div className="bar-space" aria-hidden="true" />
-          <StickyBuyBar />
+          <StickyBuyBar key={path} />
         </>
       )}
+      <WhatsAppButton raised={!route.hideBar} />
       <CartToast />
       <CartDrawer />
     </>

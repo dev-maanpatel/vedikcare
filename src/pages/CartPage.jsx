@@ -11,7 +11,7 @@ export default function CartPage() {
 
   return (
     <>
-      <PageHero eyebrow="Your cart" title={quantity ? `${quantity} ${quantity === 1 ? 'box' : 'boxes'} in your cart` : 'Your cart is empty'} crumb="Cart" />
+      <PageHero eyebrow="Your cart" title={quantity ? `${quantity} ${quantity === 1 ? 'box' : 'boxes'} in your cart` : 'Your cart is empty'} crumb="Cart" compact />
       <section className="section section--tight">
         <div className="container">
           {quantity === 0 ? (
@@ -19,7 +19,7 @@ export default function CartPage() {
               <img src="/assets/product/sachet-front.webp" alt="" width="160" height="234" />
               <p>Nothing here yet. A box of 28 sachets is one tap away.</p>
               <Link className="button button--primary" to={paths.product}>
-                Shop Sachets
+                Shop the box
               </Link>
             </div>
           ) : (
