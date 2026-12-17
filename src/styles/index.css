@@ -3,7 +3,6 @@
 @import './layout.css';
 @import './product.css';
 @import './sections.css';
-@import './story.css';
 @import './cart.css';
 @import './shop.css';
 @import './home.css';
@@ -12,4 +11,5 @@
 @import './testimonials.css';
 @import './polish.css';
 @import './experience.css';
+@import './trust.css';
 @import './responsive.css';

@@ -81,14 +81,7 @@
   animation-delay: 0.75s;
 }
 
-.hero--intro .hero__stage {
-  animation: rise-in 1.2s var(--ease) both;
-}
-
 /* The rotating seal around the 24g stamp. */
-.hero__stamp {
-  overflow: visible;
-}
 
 .hero__seal {
   position: absolute;
@@ -813,15 +806,6 @@
   .hero--orbit .hero__grid {
     grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
   }
-
-  .hero--orbit .hero__word {
-    left: 28%;
-    top: 50%;
-  }
-}
-
-.hero--orbit .hero__word {
-  top: clamp(180px, 46vw, 300px);
 }
 
 .hero--intro .hero__visual {
@@ -1180,57 +1164,6 @@
    ===================================================================== */
 
 /* Shake story finale: price and buttons, aligned with the words above. */
-.story__price {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: center;
-  gap: 4px 10px;
-  color: var(--cocoa-soft);
-  font-size: 0.86rem;
-}
-
-.story__price strong {
-  color: var(--cocoa);
-  font-family: var(--font-display);
-  font-size: 1.6rem;
-  font-weight: 700;
-}
-
-.story__buy {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-}
-
-@media (min-width: 900px) {
-  .story__finale {
-    justify-items: start;
-    gap: 16px;
-    margin-top: 20px;
-  }
-
-  .story__benefits,
-  .story__price,
-  .story__buy {
-    justify-content: flex-start;
-  }
-
-  .story__benefits li {
-    padding: 7px 14px;
-    font-size: 0.8rem;
-  }
-
-  .story__price strong {
-    font-size: 2rem;
-  }
-
-  .story__finale .button {
-    min-height: 50px;
-    padding-inline: 28px;
-  }
-}
 
 /* "What's inside" detail card: words on the left, a large ingredient arch on the
    right, and the product with Add to cart along the bottom — no empty half. */
@@ -1569,50 +1502,8 @@
 
 /* Phones, last story step: title, then price and buttons just below it, clear of the
    sachet and glass. The four chips repeat the story, so they are left out here. */
-@media (max-width: 899px) {
-  .story__finale {
-    top: calc(100% - 6px);
-    bottom: auto;
-    gap: 8px;
-  }
-
-  .story__finale .story__benefits {
-    display: none;
-  }
-
-  .story__price strong {
-    font-size: 1.35rem;
-  }
-}
-
-@media (max-width: 899px) {
-  .story__copy.is-final .story__dots,
-  .story__copy.is-final .story__chapter.is-current p {
-    display: none;
-  }
-}
 
 /* Shake story: the per-sachet facts stay under the steps all the way through (desktop). */
-.story__facts {
-  display: none;
-}
-
-@media (min-width: 900px) {
-  .story__facts {
-    display: flex;
-    justify-content: flex-start;
-    margin-top: 22px;
-  }
-
-  .story__facts li {
-    padding: 8px 15px;
-    font-size: 0.82rem;
-  }
-
-  .story__chapter h3 {
-    font-size: clamp(2.8rem, 1.4rem + 3.8vw, 5.2rem);
-  }
-}
 
 /* =====================================================================
    WhatsApp: one button in the very bottom-right corner, with the support

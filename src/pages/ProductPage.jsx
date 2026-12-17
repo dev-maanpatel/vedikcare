@@ -4,6 +4,7 @@ import ProductInfo from '../components/product/ProductInfo'
 import SectionNav from '../components/product/SectionNav'
 import Benefits, { Moments } from '../components/sections/Benefits'
 import Faq from '../components/sections/Faq'
+import HowToOrder from '../components/sections/HowToOrder'
 import HowTo from '../components/sections/HowTo'
 import Ingredients from '../components/sections/Ingredients'
 import Nutrition from '../components/sections/Nutrition'
@@ -14,6 +15,7 @@ import TrustStrip from '../components/sections/TrustStrip'
 
 const sections = [
   { id: 'details', label: 'Overview' },
+  { id: 'how-to-order', label: 'Ordering' },
   { id: 'benefits', label: 'Benefits' },
   { id: 'nutrition', label: 'Nutrition' },
   { id: 'ingredients', label: 'Ingredients' },
@@ -34,6 +36,7 @@ export default function ProductPage() {
       <TrustStrip />
       <SectionNav items={sections} />
       <ProductDetails />
+      <HowToOrder />
       <Benefits />
       <Nutrition />
       <Ingredients />

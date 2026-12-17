@@ -31,6 +31,8 @@ export default function PrepVideo() {
   const [mode, setMode] = useState('checking') // checking | video | animation | still
   const [chapter, setChapter] = useState(0)
   const [visible, setVisible] = useState(false)
+  // The 3D bundle (~250 kB gzipped) is only fetched once the section is close to the screen.
+  const [near, setNear] = useState(false)
   const [controls, setControls] = useState(false)
   const [fading, setFading] = useState(false)
   const [sceneReady, setSceneReady] = useState(false)
@@ -66,6 +68,25 @@ export default function PrepVideo() {
       return undefined
     }
     const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.15 })
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    const node = sectionRef.current
+    if (!node || !('IntersectionObserver' in window)) {
+      setNear(true)
+      return undefined
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setNear(true)
+          observer.disconnect()
+        }
+      },
+      { rootMargin: '200px 0px' },
+    )
     observer.observe(node)
     return () => observer.disconnect()
   }, [])
@@ -216,11 +237,13 @@ export default function PrepVideo() {
             {mode === 'animation' && (
               <div className="prep__scene" role="img" aria-label="3D animation: the VedikCare sachet, its ingredients, tearing it open, pouring it into a glass and shaking">
                 {!sceneReady && poster}
-                <SceneBoundary fallback={poster}>
-                  <Suspense fallback={null}>
-                    <Scene framed progressRef={progressRef} active={visible} onReady={() => setSceneReady(true)} />
-                  </Suspense>
-                </SceneBoundary>
+                {near && (
+                  <SceneBoundary fallback={poster}>
+                    <Suspense fallback={null}>
+                      <Scene framed progressRef={progressRef} active={visible} onReady={() => setSceneReady(true)} />
+                    </Suspense>
+                  </SceneBoundary>
+                )}
               </div>
             )}
 

@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { brand, whatsappHref } from '../../data/brand'
 
 export function WhatsAppIcon({ size = 30 }) {
@@ -35,10 +36,41 @@ function SupportAvatar() {
 // Floating WhatsApp chat button in the bottom-right corner of every page. The support
 // avatar sits on the button as a small badge, with a blinking red dot; the button slides in,
 // then grows for a moment every few seconds so it is easy to notice.
+// On phones it tucks into the edge while you scroll down (so it never sits on the text
+// you are reading) and comes back as soon as you scroll up or stop.
+function useTuckOnScroll() {
+  const [tucked, setTucked] = useState(false)
+  useEffect(() => {
+    let last = window.scrollY
+    let down = 0 // distance scrolled down without a pause or a scroll up
+    let timer = 0
+    const onScroll = () => {
+      const y = window.scrollY
+      // Small jumps (e.g. the page settling as images load) do not count as reading.
+      down = y > last ? down + (y - last) : 0
+      if (down > 60 && y > 240) setTucked(true)
+      else if (y < last - 6) setTucked(false)
+      last = y
+      window.clearTimeout(timer)
+      timer = window.setTimeout(() => {
+        down = 0
+        setTucked(false)
+      }, 900)
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.clearTimeout(timer)
+    }
+  }, [])
+  return tucked
+}
+
 export default function WhatsAppButton({ raised = false }) {
+  const tucked = useTuckOnScroll()
   return (
     <a
-      className={`wa-fab ${raised ? 'wa-fab--raised' : ''}`}
+      className={`wa-fab ${raised ? 'wa-fab--raised' : ''} ${tucked ? 'is-tucked' : ''}`}
       href={whatsappHref(`Hi ${brand.name}, I have a question about your protein powder.`)}
       target="_blank"
       rel="noopener noreferrer"

@@ -141,35 +141,8 @@ h2 em {
 }
 
 /* Hero: a giant faded word behind the product. */
-.hero__word {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  z-index: 0;
-  translate: -50% -50%;
-  color: transparent;
-  font-family: var(--font-display);
-  font-size: clamp(5rem, 19vw, 19rem);
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-  -webkit-text-stroke: 1px rgba(236, 217, 168, 0.18);
-  pointer-events: none;
-  user-select: none;
-}
 
 /* Phones: keep the word up behind the product, away from the paragraph. */
-.hero__word {
-  top: clamp(140px, 30vw, 240px);
-}
-
-@media (min-width: 960px) {
-  .hero__word {
-    top: 50%;
-    left: 30%;
-  }
-}
 
 /* Advantage: the opened sachet framed in an arch, like the arches in the studio photos. */
 .advantage__visual {
@@ -202,11 +175,6 @@ h2 em {
 
 .ingredient:hover img {
   transform: translateY(-4px) scale(1.05);
-}
-
-.ingredient__badge {
-  height: 112px;
-  border-radius: 48px 48px 16px 16px;
 }
 
 /* Count-up numbers keep their width while counting; their inner spans must not
@@ -364,11 +332,6 @@ thead .compare__theirs {
   }
 }
 
-.compare__cta {
-  margin-top: 32px;
-  text-align: center;
-}
-
 /* FAQ help card: WhatsApp link */
 .faq-help__whatsapp {
   display: inline-block;
@@ -396,7 +359,6 @@ thead .compare__theirs {
 @media (max-width: 639px) {
   .ingredients,
   .blog-grid,
-  .cards--four,
   .product-grid {
     display: grid;
     grid-template-columns: none;
@@ -424,57 +386,18 @@ thead .compare__theirs {
 
   .ingredients::-webkit-scrollbar,
   .blog-grid::-webkit-scrollbar,
-  .cards--four::-webkit-scrollbar,
   .product-grid::-webkit-scrollbar {
     display: none;
   }
 
   .ingredients > li,
   .blog-grid > li,
-  .cards--four > li,
   .product-grid > li {
     scroll-snap-align: start;
   }
 }
 
 /* Floating WhatsApp chat button */
-.whatsapp-fab {
-  position: fixed;
-  right: clamp(14px, 2.5vw, 28px);
-  bottom: calc(20px + env(safe-area-inset-bottom));
-  z-index: 125;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 13px;
-  border-radius: 999px;
-  background: #25d366;
-  color: #fff;
-  font-size: 0.9rem;
-  font-weight: 700;
-  text-decoration: none;
-  box-shadow: 0 12px 26px -8px rgba(18, 140, 70, 0.6);
-  opacity: 0;
-  transform: translateY(24px) scale(0.85);
-  pointer-events: none;
-  transition: transform 0.45s var(--ease), opacity 0.35s, box-shadow 0.3s var(--ease);
-}
-
-.whatsapp-fab.is-shown {
-  opacity: 1;
-  transform: none;
-  pointer-events: auto;
-}
-
-.whatsapp-fab.is-shown::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55);
-  animation: wa-pulse 2.4s ease-out 0.6s 3;
-  pointer-events: none;
-}
 
 @keyframes wa-pulse {
   to {
@@ -482,31 +405,9 @@ thead .compare__theirs {
   }
 }
 
-.whatsapp-fab--raised {
-  bottom: calc(var(--bar-space) + 8px + env(safe-area-inset-bottom));
-}
-
-.whatsapp-fab.is-shown:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 18px 32px -10px rgba(18, 140, 70, 0.7);
-}
-
-.whatsapp-fab__label {
-  display: none;
-  padding-right: 6px;
-}
-
-@media (min-width: 900px) {
-  .whatsapp-fab:hover .whatsapp-fab__label,
-  .whatsapp-fab:focus-visible .whatsapp-fab__label {
-    display: inline;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .button--gold::after,
-  .button--primary::after,
-  .whatsapp-fab::before {
+  .button--primary::after{
     animation: none;
   }
 }

@@ -132,23 +132,54 @@ export const moments = [
   { icon: 'cup', title: 'As a healthy snack', text: 'A convenient and nourishing option anytime.' },
 ]
 
-export const ordering = [
-  { icon: 'lock', title: 'Order on WhatsApp', text: 'Send your order on WhatsApp from the checkout page. We confirm it, then send a UPI payment link and delivery is free. Or pay cash on delivery for ₹100 extra per order.' },
-  { icon: 'mail', title: 'Invoice with every order', text: 'Every order comes with an invoice, shared with you once your payment is received.' },
-  { icon: 'truck', title: 'Order updates', text: 'We keep you posted on WhatsApp, from confirming your order to delivery.' },
+// FAQ groups, in the order they appear on the FAQs page.
+export const faqCategories = [
+  { id: 'product', label: 'Product information' },
+  { id: 'nutrition', label: 'Ingredients & nutrition' },
+  { id: 'usage', label: 'Usage & storage' },
+  { id: 'flavours', label: 'Flavours & availability' },
+  { id: 'orders', label: 'Orders & payments' },
+  { id: 'delivery', label: 'Shipping & delivery' },
+  { id: 'support', label: 'Returns & support' },
 ]
 
+// Every answer repeats what is already on the label, the product data or the checkout
+// page. The first five are the ones shown on the home page.
+// Not answered yet, because the information has not been supplied (see pendingInfo in
+// data/product.js): storage, shelf life, delivery times, and returns / refunds.
 export const faqs = [
-  { question: 'How many sachets are in a box?', answer: '28 sachets of 36 g each (1,008 g in total). Sachets are sold by the box, not individually.' },
-  { question: 'How do I make the shake?', answer: 'Empty 1 sachet (approx. 36 g) into 200 ml water or milk, then shake well or use a blender to mix.' },
-  { question: 'When should I have it?', answer: 'After a workout, in the morning, or as a convenient snack. Don’t exceed the recommended daily usage.' },
-  { question: 'Is it vegetarian?', answer: 'Yes, it is 100% vegetarian. It contains milk (whey protein concentrate) and may contain traces of soy and nuts.' },
-  { question: 'Does it contain sugar?', answer: 'There is no added sugar and no artificial sweetener — it is sweetened with monk fruit. Each sachet has 1.3 g of total sugar from its ingredients.' },
-  { question: 'Who can use it?', answer: 'It is made for men and women. Pregnant or lactating women, and anyone with a food allergy or a medical condition, should consult a healthcare professional before use.' },
-  { question: 'What does delivery cost?', answer: 'Nothing when you pay online — delivery is free on every prepaid order. For cash on delivery there is a flat ₹100 charge per order.' },
-  { question: 'Can I pay cash on delivery?', answer: 'Yes, where our courier collects cash. Choose “Cash on delivery” at checkout: a flat ₹100 charge is added to the order (not per box), and you pay the full amount to the courier when your order arrives.' },
-  { question: 'Will I get an invoice?', answer: 'Yes. Every order gets an invoice once it is confirmed (once the payment is received, or straight away for cash on delivery). We share it on WhatsApp, or by email if you prefer.' },
-  { question: 'How do I track my order?', answer: 'Message us on WhatsApp with your name and mobile number and we will share your order status. The Track my order link at the top of every page opens that chat for you.' },
+  { category: 'product', question: 'How many sachets are in a box?', answer: '28 sachets of 36 g each (1,008 g in total). Sachets are sold by the box, not individually.' },
+  { category: 'usage', question: 'How do I make the shake?', answer: 'Empty 1 sachet (approx. 36 g) into 200 ml water or milk, then shake well or use a blender to mix.' },
+  { category: 'nutrition', question: 'Is it vegetarian?', answer: 'Yes, it is 100% vegetarian. It contains milk (whey protein concentrate) and may contain traces of soy and nuts.' },
+  { category: 'nutrition', question: 'Does it contain sugar?', answer: 'There is no added sugar and no artificial sweetener — it is sweetened with monk fruit. Each sachet has 1.3 g of total sugar from its ingredients.' },
+  { category: 'delivery', question: 'What does delivery cost?', answer: 'Nothing when you pay online — delivery is free on every prepaid order. For cash on delivery there is a flat ₹100 charge per order.' },
+  { category: 'product', question: 'Who can use it?', answer: 'It is made for men and women. Pregnant or lactating women, and anyone with a food allergy or a medical condition, should consult a healthcare professional before use.' },
+  { category: 'product', question: 'Who makes VedikCare Protein Powder?', answer: 'It is marketed by Vedik Nutra (OPC) Pvt. Ltd., Surat (FSSAI Lic. No. 10726997001000) and manufactured by S. B. Biotech Herbals Pvt. Ltd., Navsari (FSSAI Lic. No. 10718015000161). Made in India.' },
+  { category: 'nutrition', question: 'How much protein is in one sachet?', answer: '24 g of protein in every 36 g sachet, with 138 kcal. The full nutrition table, per 100 g and per serve, is on the product page.' },
+  { category: 'nutrition', question: 'Where does the protein come from?', answer: 'Three sources: pea protein isolate, mung bean protein and whey protein concentrate.' },
+  { category: 'nutrition', question: 'What else is in it?', answer: 'Moringa powder, pumpkin seed powder, fenugreek and vijaysar, sweetened with monk fruit, plus a probiotic — Bacillus coagulans (MTCC 5856), 1 billion CFU per serve.' },
+  { category: 'nutrition', question: 'What allergens does it contain?', answer: 'It contains milk. It may contain traces of soy and nuts.' },
+  { category: 'usage', question: 'When should I have it?', answer: 'After a workout, in the morning, or as a convenient snack. Don’t exceed the recommended daily usage.' },
+  { category: 'usage', question: 'Can I take a sachet with me?', answer: 'Yes. Each 36 g serve is sealed in its own sachet, so you can carry one to the office, the gym or on a trip and mix it there.' },
+  { category: 'flavours', question: 'Which flavours can I buy?', answer: 'Chocolate is in stock now. Coffee and vanilla are coming soon — you can ask to be told on WhatsApp when they arrive, from the Shop page.' },
+  { category: 'flavours', question: 'Can I buy single sachets?', answer: 'No. VedikCare is sold as a box of 28 sachets; sachets are not sold individually.' },
+  { category: 'orders', question: 'How do I place an order?', answer: 'Add the box to your cart, then fill in your delivery details at checkout and press “Send order on WhatsApp”. Your order opens as a ready-written WhatsApp message; send it, and we reply to confirm. No WhatsApp? You can send the same order by email.' },
+  { category: 'orders', question: 'Do I pay on the website?', answer: 'No. No payment is taken on this website. We confirm your order on WhatsApp first, then send a UPI payment link — or you pay cash on delivery.' },
+  { category: 'orders', question: 'Can I pay cash on delivery?', answer: 'Yes, where our courier collects cash. Choose “Cash on delivery” at checkout: a flat ₹100 charge is added to the order (not per box), and you pay the full amount to the courier when your order arrives.' },
+  { category: 'orders', question: 'Will I get an invoice?', answer: 'Yes. Every order gets an invoice once it is confirmed (once the payment is received, or straight away for cash on delivery). We share it on WhatsApp, or by email if you prefer.' },
+  { category: 'orders', question: 'How many boxes can I order at once?', answer: 'Up to 10 boxes in one order.' },
+  { category: 'delivery', question: 'Where do you deliver?', answer: 'Within Gujarat for now. You can check your pincode on the product page; the courier confirms delivery when your order is placed.' },
+  { category: 'delivery', question: 'How do I track my order?', answer: 'Message us on WhatsApp with your name and mobile number and we will share your order status. The Track my order link at the top of every page opens that chat for you.' },
+  { category: 'support', question: 'How can I contact VedikCare?', answer: 'On WhatsApp from any page (the green chat button), or by email at contact@vedikcare.in. Our address is on the Contact page.' },
+  { category: 'support', question: 'Something is wrong with my order. What should I do?', answer: 'Message us on WhatsApp or email contact@vedikcare.in with your name, mobile number and a photo of the problem, and we will help you.' },
+]
+
+// How ordering works, step by step — exactly what the cart and checkout pages do.
+export const orderSteps = [
+  { icon: 'bag', title: 'Choose your boxes', text: 'Pick how many boxes of 28 sachets you want and add them to your cart.' },
+  { icon: 'pin', title: 'Add delivery details', text: 'At checkout, enter your name, mobile number and Gujarat address, and choose online payment or cash on delivery.' },
+  { icon: 'phone', title: 'Send your order', text: 'Your order opens in WhatsApp as a ready-written message — just press send. No WhatsApp? Send it by email.' },
+  { icon: 'check', title: 'We confirm, you pay', text: 'We reply to confirm, then send a UPI payment link, or you pay cash on delivery. Your invoice follows.' },
 ]
 
 export const newFlavours = {

@@ -94,6 +94,14 @@ export default function BuyBox() {
         </button>
       </div>
 
+      <p className="buybox__assure">
+        <Icon name="lock" size={16} />
+        <span>
+          No payment on this website — we confirm your order on WhatsApp first, then you pay by UPI link or cash on delivery.{' '}
+          <a href="#how-to-order">How ordering works</a>
+        </span>
+      </p>
+
       <ul className="chips">
         {badges.map((badge) => (
           <li key={badge}>

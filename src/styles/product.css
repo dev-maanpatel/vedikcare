@@ -266,8 +266,9 @@
   inset: 0;
   z-index: 150;
   display: grid;
-  place-items: center;
-  padding: 24px;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  padding: max(12px, env(safe-area-inset-top)) 12px max(14px, env(safe-area-inset-bottom));
+  color: var(--on-dark);
   animation: fade-in 0.3s;
 }
 
@@ -275,21 +276,144 @@
   position: absolute;
   inset: 0;
   border: 0;
-  background: rgba(30, 14, 8, 0.82);
+  background: rgba(24, 14, 8, 0.9);
 }
 
-.lightbox img {
+.lightbox__bar {
   position: relative;
-  max-width: min(94vw, 760px);
-  max-height: 88vh;
-  object-fit: contain;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lightbox__count {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 250, 241, 0.14);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.lightbox__hint {
+  flex: 1;
+  color: rgba(255, 250, 241, 0.7);
+  font-size: 0.8rem;
+  text-align: center;
 }
 
 .lightbox__close {
-  position: absolute;
-  top: 16px;
-  right: 16px;
+  flex-shrink: 0;
   background: var(--paper);
+  color: var(--cocoa);
+}
+
+.lightbox__close:hover {
+  background: #fff;
+}
+
+/* The photo fills the space between the top bar and the caption, never past the screen. */
+.lightbox__frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  margin-block: 10px;
+  overflow: hidden;
+  border-radius: 20px;
+  cursor: zoom-in;
+  touch-action: none;
+  user-select: none;
+}
+
+.lightbox__frame.is-zoomed {
+  cursor: grab;
+}
+
+.lightbox__frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: 900px;
+  margin-inline: auto;
+  object-fit: contain;
+  transition: transform 0.35s var(--ease);
+  -webkit-user-drag: none;
+}
+
+.lightbox__frame.is-zoomed img {
+  transition: transform 0.12s linear;
+}
+
+.lightbox__arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 250, 241, 0.92);
+  color: var(--cocoa);
+  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.5);
+  translate: 0 -50%;
+  transition: background-color 0.2s, scale 0.2s;
+}
+
+.lightbox__arrow:hover {
+  background: #fff;
+  scale: 1.06;
+}
+
+.lightbox__arrow--prev {
+  left: max(12px, 2vw);
+}
+
+.lightbox__arrow--next {
+  right: max(12px, 2vw);
+}
+
+.lightbox__caption {
+  position: relative;
+  color: rgba(255, 250, 241, 0.8);
+  font-size: 0.86rem;
+  text-align: center;
+}
+
+@media (max-width: 559px) {
+  .lightbox__hint {
+    font-size: 0.74rem;
+  }
+
+  .lightbox__arrow {
+    top: auto;
+    bottom: max(46px, calc(env(safe-area-inset-bottom) + 40px));
+    width: 42px;
+    height: 42px;
+    translate: none;
+  }
+}
+
+/* Mouse users: the main photo magnifies under the pointer. */
+@media (hover: hover) and (pointer: fine) {
+  .slide-photo img {
+    transition: transform 0.3s var(--ease);
+  }
+
+  .slide-photo.is-magnified {
+    animation-play-state: paused;
+  }
+
+  .slide-photo.is-magnified img {
+    transform: scale(1.9);
+    transition: transform 0.15s ease-out;
+  }
+
+  .slide-photo.is-magnified .slide-photo__zoom {
+    opacity: 0;
+  }
 }
 
 @keyframes fade-in {

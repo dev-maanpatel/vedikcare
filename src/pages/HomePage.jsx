@@ -5,6 +5,7 @@ import Advantage from '../components/sections/Advantage'
 import Benefits from '../components/sections/Benefits'
 import Compare from '../components/sections/Compare'
 import Faq from '../components/sections/Faq'
+import HowToOrder from '../components/sections/HowToOrder'
 import PrepVideo from '../components/sections/PrepVideo'
 import Testimonials from '../components/sections/Testimonials'
 import Ingredients from '../components/sections/Ingredients'
@@ -39,6 +40,7 @@ export default function HomePage() {
         </div>
       </section>
       <Testimonials id="home-reviews" />
+      <HowToOrder id="home-ordering" tone="plain" />
       <Faq id="home-faq" limit={5} />
     </>
   )

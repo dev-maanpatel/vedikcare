@@ -25,6 +25,7 @@ export const flavours = [
 // `kind` decides how a slide is drawn: a photo, the ingredient wall or the nutrition card.
 export const gallerySlides = [
   { id: 'front', kind: 'image', src: asset('product/sachet-front.webp'), alt: 'VedikCare Protein Powder chocolate sachet, 36 g', thumb: asset('product/sachet-front.webp') },
+  { id: 'box', kind: 'image', wide: true, src: asset('product/chocolate-box-and-sachet-720.webp'), srcSet: `${asset('product/chocolate-box-and-sachet-720.webp')} 720w, ${asset('product/chocolate-box-and-sachet-1200.webp')} 1200w`, zoomSrc: asset('product/chocolate-box-and-sachet-1200.webp'), alt: 'What you get: the VedikCare chocolate box of 28 sachets, with one 36 g sachet', thumb: asset('product/chocolate-box-and-sachet-720.webp') },
   { id: 'opened', kind: 'image', src: asset('product/sachet-torn-body.webp'), alt: 'Opened VedikCare sachet', thumb: asset('product/sachet-torn-body.webp') },
   { id: 'shake', kind: 'image', src: asset('hero/glass-shake.webp'), alt: 'A glass of VedikCare chocolate protein shake', thumb: asset('hero/glass-shake.webp') },
   { id: 'milk', kind: 'image', src: asset('hero/glass-milk.webp'), alt: 'A glass of milk, serving suggestion', thumb: asset('hero/glass-milk.webp') },
@@ -80,6 +81,18 @@ export const productDetails = [
   ['Diet', 'Vegetarian · contains milk'],
   ['Allergens', 'Contains milk. May contain traces of soy & nuts.'],
 ]
+
+// ─── STILL TO BE SUPPLIED BY VEDIKCARE ───────────────────────────────────────────────
+// These are not on the current site data, so nothing is invented for them. Leave a value
+// as null until the real wording is confirmed (from the printed box or your own policy).
+// While null, shoppers see nothing for it; in development (npm run dev) a dashed
+// "Missing info" note marks the spot where it will appear.
+export const pendingInfo = {
+  storage: null, // the storage line printed on the box, e.g. "Store in a cool, dry place…"
+  shelfLife: null, // e.g. "Best before 12 months from the date of manufacture"
+  deliveryTime: null, // e.g. "Usually 2–4 working days within Gujarat"
+  returns: null, // your return / refund / damaged-pack policy, in plain words
+}
 
 export const discountPercent = Math.round(((product.mrp - product.price) / product.mrp) * 100)
 export const savingPerBox = product.mrp - product.price

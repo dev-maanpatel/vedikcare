@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { brand, navLinks, trackOrderHref } from '../../data/brand'
 import { product } from '../../data/product'
 import { useCart } from '../../hooks/useCart'
 import { useEscape } from '../../hooks/useEscape'
+import { useFocusTrap } from '../../hooks/useFocusTrap'
 import { useLockBodyScroll } from '../../hooks/useLockBodyScroll'
 import Link from '../../router/Link'
 import { paths } from '../../router/paths'
@@ -22,6 +23,17 @@ export default function Header() {
 
   useLockBodyScroll(menuOpen)
   useEscape(menuOpen, () => setMenuOpen(false))
+  const menuPanel = useRef(null)
+  useFocusTrap(menuOpen, menuPanel)
+
+  // The menu closes itself if the window grows to desktop width.
+  useEffect(() => {
+    if (!menuOpen) return undefined
+    const wide = window.matchMedia('(min-width: 1024px)')
+    const onChange = (event) => event.matches && setMenuOpen(false)
+    wide.addEventListener('change', onChange)
+    return () => wide.removeEventListener('change', onChange)
+  }, [menuOpen])
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12)
@@ -77,9 +89,9 @@ export default function Header() {
         </div>
       </div>
 
-      <div className={`menu ${menuOpen ? 'is-open' : ''}`} aria-hidden={!menuOpen}>
+      <div className={`menu ${menuOpen ? 'is-open' : ''}`} aria-hidden={!menuOpen} inert={!menuOpen}>
         <button type="button" className="menu__backdrop" tabIndex={-1} aria-label="Close menu" onClick={closeMenu} />
-        <nav className="menu__panel" aria-label="Mobile">
+        <nav className="menu__panel" aria-label="Mobile" ref={menuPanel}>
           <div className="menu__top">
             <span className="menu__logo">
               <img src={brand.logoMark} alt="" width="326" height="220" />

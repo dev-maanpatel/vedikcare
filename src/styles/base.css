@@ -92,17 +92,25 @@ button:disabled {
   border-radius: 6px;
 }
 
+/* Selected text: dark text on gold everywhere, so it stays readable on the light
+   sections and on the dark green ones (header, footer, banners) alike. */
 ::selection {
   background: var(--gold-soft);
+  color: var(--forest-deep);
+  -webkit-text-fill-color: var(--forest-deep);
+  -webkit-text-stroke-color: transparent;
+  text-shadow: none;
+}
+
+/* Pictures are not tinted when selected along with the text. */
+img::selection,
+svg::selection {
+  background: transparent;
 }
 
 .container {
   width: min(1760px, 100% - var(--gutter) * 2);
   margin-inline: auto;
-}
-
-.container--narrow {
-  width: min(980px, 100% - var(--gutter) * 2);
 }
 
 .visually-hidden {

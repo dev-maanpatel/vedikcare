@@ -10,6 +10,11 @@ import Icon from '../ui/Icon'
 import PriceTag from '../ui/PriceTag'
 import Reveal from '../ui/Reveal'
 
+// Card photos: the 720 px file for phones, the 1200 px one for sharp, wide screens.
+const CARD_SIZES = '(min-width: 960px) 32vw, (min-width: 560px) 48vw, 84vw'
+const srcSet = (src) => `${src} 720w, ${src.replace('-720.', '-1200.')} 1200w`
+const CHOCOLATE = '/assets/product/chocolate-box-and-sachet-720.webp'
+
 // The chocolate box, the one product in stock.
 export function ProductCard({ delay = 0 }) {
   const { addToCart } = usePurchase()
@@ -28,7 +33,7 @@ export function ProductCard({ delay = 0 }) {
     <Reveal as="li" className="product-card" delay={delay} {...tilt}>
       <Link to={paths.product} className="product-card__media" aria-label={`${product.name}, ${product.flavour} flavour`}>
         <span className="product-card__badge">{discountPercent}% OFF</span>
-        <img src="/assets/product/chocolate-box-and-sachet-720.webp" alt="" width="460" height="307" loading="lazy" />
+        <img src={CHOCOLATE} srcSet={srcSet(CHOCOLATE)} sizes={CARD_SIZES} alt="" width="460" height="307" loading="lazy" />
       </Link>
       <div className="product-card__body">
         <p className="product-card__flavour">{product.flavour} flavour · In stock</p>
@@ -58,7 +63,7 @@ export function ComingSoonCard({ item, delay = 0 }) {
     <Reveal as="li" className="product-card product-card--soon" delay={delay} {...tilt}>
       <div className="product-card__media">
         <span className="product-card__badge product-card__badge--soon">Coming soon</span>
-        <img src={item.image} alt={item.alt} width="460" height="307" loading="lazy" />
+        <img src={item.image} srcSet={srcSet(item.image)} sizes={CARD_SIZES} alt={item.alt} width="460" height="307" loading="lazy" />
       </div>
       <div className="product-card__body">
         <p className="product-card__flavour">Out of stock right now</p>

@@ -7,7 +7,7 @@ import Icon from '../ui/Icon'
 
 // A short confirmation after something is added to the cart.
 export default function CartToast() {
-  const { lastAdded, dismissAdded, quantity } = useCart()
+  const { lastAdded, dismissAdded, quantity, open } = useCart()
 
   useEffect(() => {
     if (!lastAdded) return undefined
@@ -15,7 +15,8 @@ export default function CartToast() {
     return () => window.clearTimeout(timer)
   }, [lastAdded, dismissAdded])
 
-  if (!lastAdded) return null
+  // The open cart drawer already shows what was added; the toast would only cover it.
+  if (!lastAdded || open) return null
   const full = lastAdded.amount === 0
 
   return (

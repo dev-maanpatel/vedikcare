@@ -149,7 +149,7 @@ export default function Footer() {
         <span>
           <Icon name="lock" size={14} /> Pay after we confirm your order
         </span>
-        <span>UPI · Cards · Netbanking</span>
+        <span>UPI link or cash on delivery</span>
         <span>
           <i className="veg-dot" aria-hidden="true" /> 100% vegetarian
         </span>
