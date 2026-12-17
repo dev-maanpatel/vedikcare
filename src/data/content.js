@@ -166,6 +166,7 @@ export const comparison = {
   eyebrow: 'Sachet vs tub',
   title: 'Why one sachet *beats the scoop.*',
   text: 'Most protein comes in a big tub with a scoop. Here is what changes when every serve is sealed for you.',
+  labelHeading: 'What you compare',
   columns: ['VedikCare sachet', 'A typical protein tub'],
   rows: [
     { label: 'Serving size', ours: 'Exactly 36 g, every time', theirs: 'Scoop and guess' },

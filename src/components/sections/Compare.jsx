@@ -22,7 +22,9 @@ export default function Compare() {
             <table className="compare__table">
               <thead>
                 <tr>
-                  <td />
+                  <th scope="col" className="compare__label-head">
+                    {comparison.labelHeading}
+                  </th>
                   <th scope="col" className="compare__ours">
                     <span className="compare__cell">
                       <img src="/assets/product/sachet-front.webp" alt="" width="62" height="91" loading="lazy" />

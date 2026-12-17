@@ -1,0 +1,239 @@
+/* =====================================================================
+   Responsive pass: header icons, shop and blog grids on every width.
+   Loaded last, so these rules win over the earlier files.
+   ===================================================================== */
+
+/* ---------- Header on phones ----------
+   The centred logo left too little room, so the icon buttons were squeezed
+   down to ~22px. On phones the logo sits next to the menu button instead and
+   the icons keep a fixed, comfortable tap size. */
+.header__actions {
+  flex-shrink: 0;
+}
+
+.header__round {
+  flex-shrink: 0;
+}
+
+@media (max-width: 767px) {
+  .header__round {
+    width: 42px;
+    height: 42px;
+  }
+
+  .header__round svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .header__count {
+    top: 0;
+    right: -2px;
+  }
+}
+
+@media (max-width: 639px) {
+  .header__bar {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 6px;
+  }
+
+  .header__logo {
+    justify-self: start;
+    min-width: 0;
+    gap: 6px;
+  }
+
+  .header__logo .header__mark {
+    height: 40px;
+  }
+
+  .header__logo .header__wordmark {
+    height: 28px;
+  }
+}
+
+/* Smaller phones: shrink the logo, never the icons. */
+@media (max-width: 479px) {
+  .header__logo .header__mark {
+    height: 34px;
+  }
+
+  .header__logo .header__wordmark {
+    height: 24px;
+  }
+}
+
+/* Under 400px there is room for two icons; "Track my order" is in the menu. */
+@media (max-width: 399px) {
+  .header__track {
+    display: none;
+  }
+}
+
+@media (min-width: 400px) {
+  .header__track {
+    display: inline-grid;
+  }
+}
+
+@media (max-width: 359px) {
+  .header__logo {
+    gap: 5px;
+  }
+
+  .header__logo .header__mark {
+    height: 27px;
+  }
+
+  .header__logo .header__wordmark {
+    height: 19px;
+  }
+
+  .header__round {
+    width: 40px;
+    height: 40px;
+  }
+
+  .header__round svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+/* ---------- Shop and blog cards (all widths) ----------
+   The card body is a column and the buttons are pushed to the bottom, so the
+   buttons of cards in one row always line up, whatever the text length. */
+.product-card__body,
+.blog-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.product-card__body > *,
+.blog-card__body > * {
+  margin-block: 0;
+}
+
+.product-card__actions,
+.product-card__notify {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.product-card__actions .button,
+.product-card__notify .button,
+.product-card--soon .product-card__notify .button {
+  flex: 0 0 auto;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  margin: 0;
+  padding-inline: 14px;
+  font-size: clamp(0.86rem, 0.82rem + 0.2vw, 0.95rem);
+  white-space: nowrap;
+}
+
+.product-card__email {
+  align-self: center;
+}
+
+.blog-card__more {
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+/* ---------- Grids ---------- */
+
+/* Small phones: a swipeable row of cards that never grow too wide. */
+@media (max-width: 559px) {
+  .product-grid,
+  .blog-grid {
+    grid-auto-columns: min(84%, 310px);
+    align-items: stretch;
+  }
+}
+
+@media (max-width: 639px) {
+  .product-card__media {
+    height: auto;
+    aspect-ratio: 6 / 5;
+  }
+
+  .product-card__body,
+  .blog-card__body {
+    padding: 16px 16px 20px;
+  }
+
+  .product-card h3,
+  .blog-card h3 {
+    font-size: 1.15rem;
+  }
+
+  .shop-head {
+    margin-bottom: 18px;
+  }
+}
+
+/* Large phones and tablets: a normal two-column grid (no half-hidden cards). */
+@media (min-width: 560px) and (max-width: 959px) {
+  .product-grid,
+  .blog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    gap: clamp(14px, 2.5vw, 24px);
+    margin-inline: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  /* A lone last card is centred instead of left hanging. */
+  .product-grid > li:last-child:nth-child(odd),
+  .blog-grid > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - clamp(14px, 2.5vw, 24px) / 2);
+  }
+
+  .product-grid + .swipe-hint,
+  .blog-grid + .swipe-hint {
+    display: none;
+  }
+}
+
+/* Laptops and up: always three across. */
+@media (min-width: 960px) {
+  .product-grid,
+  .blog-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Hover lift and tilt are for mouse users; on touch they leave cards stuck askew. */
+@media (hover: none) {
+  .product-card:hover,
+  .blog-card:hover {
+    translate: none;
+  }
+
+  .reveal.is-visible.product-card {
+    transform: none;
+  }
+}
+
+/* ---------- Comparison table: the first column now has a heading ---------- */
+.compare__table thead th.compare__label-head {
+  color: var(--olive);
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  vertical-align: bottom;
+}
